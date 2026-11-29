@@ -4,22 +4,23 @@ import jakarta.validation.constraints.*;
 
 public class CreateStudentRequestDto {
 
-    @NotBlank(message = "Name Cannot be empty blank or null")
-    @Size(min = 2 ,max = 50 ,message = "Student should be between 2 and 50 character")
-    private String name;
+  @NotBlank(message = "Name Cannot be empty blank or null")
+@Size(min = 2, max = 50, message = "Student should be between 2 and 50 character")
+private String name;
 
-@Min(value = 18)
-@NotNull(message = "Student age should e more than 18 yr or equal to")
-    private Integer age;
+@NotNull(message = "Age is required")
+@Min(value = 18, message = "Student age should be 18 or more")
+private Integer age;
 
 @NotNull(message = "roll no is emty")
-    private int rollNo;
+private Integer rollNo;
 
-    @Email(message = "Email is inavlid")
-    private String email;
+@NotBlank(message = "Email is required")
+@Email(message = "Email is inavlid")
+private String email;
 
-    @NotEmpty(message = "Subject is required")
-    private String subject;
+@NotBlank(message = "Subject is required")
+private String subject;
 
     public String getName() {
         return name;
@@ -28,22 +29,11 @@ public class CreateStudentRequestDto {
     public void setName(String name) {
         this.name = name;
     }
+public Integer getAge() { return age; }
 
-    public int getAge() {
-        return age;
-    }
-
-    public void setAge(int age) {
-        this.age = age;
-    }
-
-    public int getRollNo() {
-        return rollNo;
-    }
-
-    public void setRollNo(int rollNo) {
-        this.rollNo = rollNo;
-    }
+public void setAge(Integer age) { this.age = age; }
+public Integer getRollNo() { return rollNo; }
+public void setRollNo(Integer rollNo) { this.rollNo = rollNo; }
 
     public String getEmail() {
         return email;

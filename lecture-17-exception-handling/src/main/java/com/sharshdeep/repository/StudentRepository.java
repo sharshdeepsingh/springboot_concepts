@@ -14,6 +14,8 @@ public interface StudentRepository extends JpaRepository<Student,Long> {
 
     List<Student> findByDeletedFalse();
 
+    boolean existsByEmail(String email);
+
 //    public Student saveStudent(Student studentRequest) {
 //        // save to DB
 //

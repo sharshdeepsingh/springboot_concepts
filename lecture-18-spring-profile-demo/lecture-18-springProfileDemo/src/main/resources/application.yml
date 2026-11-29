@@ -1,0 +1,12 @@
+#spring:
+#  application:
+#    name: lecture-18-springProfileDemo
+#
+#server:
+#  port: 9090
+#
+#app:
+#  welcome:
+#    message: Hello !!  Welcome to my application
+#    code: 200
+#    users: Aditya,Rohit,Rohan

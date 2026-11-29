@@ -35,12 +35,10 @@ public class StudentController {
     }
 
     // 2. Read all students
-    @GetMapping("/getAll")
+    @GetMapping
     public ResponseEntity<List<CreateStudentResponseDto>> getStudents(){
     List<CreateStudentResponseDto> studentList=studentService.getAllStudents();
-    if(studentList==null){
-        return ResponseEntity.notFound().build();
-    }
+
     return ResponseEntity.status(200).body(studentList);
     }
 
@@ -48,46 +46,47 @@ public class StudentController {
     @GetMapping("/{id}")
     public ResponseEntity<CreateStudentResponseDto> getStudentById(@PathVariable(name = "id")  Long studentId){
     CreateStudentResponseDto studentResponse=studentService.getStudentById(studentId);
-    if(studentResponse==null){
-        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
-    }
+//    if(studentResponse==null){
+//        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+//    }
     return ResponseEntity.status(200).body(studentResponse);
     }
 
     // 3. Update student
-    @PutMapping("/update/{id}")
+    @PutMapping
     public ResponseEntity<UpdateStudentResponseDto> updateStudentById(
             @PathVariable(name = "id") Long studentId ,
             @RequestBody UpdateStudentRequestDto studentRequest){
        UpdateStudentResponseDto studentResponse= studentService.updateStudentById(studentId,studentRequest);
 
-       if(studentResponse==null){
-           return ResponseEntity.status(404).build();
-       }
+//       if(studentResponse==null){
+//           return ResponseEntity.status(404).build();
+//       }
 
        return ResponseEntity.status(200).body(studentResponse);
 
     }
 
     // 4. Delete student
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("{id}")
     public ResponseEntity<String> deleteStudentsById( @PathVariable Long id){
-        Boolean isDeleted= studentService.deleteStudentById(id);
+        studentService.deleteStudentById(id);
+//
+//        if(!isDeleted){
+//            return ResponseEntity.status(404).build();
+//        }
 
-        if(!isDeleted){
-            return ResponseEntity.status(404).build();
-        }
-
-        return ResponseEntity.ok("Response Deleted");
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 
     @PatchMapping("/delete-soft")
     public ResponseEntity<Student> softDelete(@RequestParam Long id){
-        Boolean isDeleted= studentService.softDeleteStudentById(id);
-        if(!isDeleted){
-            return  ResponseEntity.notFound().build();
-        }
+        studentService.softDeleteStudentById(id);
 
-        return ResponseEntity.status(200).build();
+//        if(!isDeleted){
+//            return  ResponseEntity.notFound().build();
+//        }
+
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }
